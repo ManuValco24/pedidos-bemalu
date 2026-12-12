@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PEDIDO BEMALU</title>
+    <style>
+        /* =====================================================================
+           ESTILOS GENERALES Y PALETA AZUL / VERDE CORPORATIVA (MOBILE-FIRST)
+           ===================================================================== */
+        :root {
+            --blue-950: #0f294a;
+            --blue-900: #163b6b;
+            --blue-800: #1d4ed8;
+            --blue-700: #2563eb;
+            --blue-100: #dbeafe;
+            --blue-50: #eff6ff;
+            --teal-800: #115e59;
+            --emerald-700: #047857;
+            --emerald-600: #059669;
+            --emerald-500: #10b981;
+            --emerald-100: #d1fae5;
+            --emerald-50: #ecfdf5;
+            --rose-600: #e11d48;
+            --rose-50: #fff1f2;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--slate-100);
+            color: var(--slate-800);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.4;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        input, button, select {
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        /* =====================================================================
+           PANTALLA DE ACCESO (LOGIN POR DISPOSITIVO)
+           ===================================================================== */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--teal-800) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .login-card {
+            background: var(--white);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 420px;
+            padding: 24px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.35);
+            margin: auto;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-badge-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--blue-700), var(--emerald-600));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25);
+        }
+
+        .login-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--slate-900);
+            letter-spacing: -0.02em;
+        }
+
+        .login-subtitle {
+            font-size: 13px;
+            color: var(--slate-500);
+            margin-top: 4px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-500);
+            margin-bottom: 8px;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .role-btn {
+            min-height: 48px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 2px solid var(--slate-200);
+            background: var(--white);
+            color: var(--slate-700);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+        }
+
+        .role-btn.active {
+            border-color: var(--blue-700);
+            background: var(--blue-50);
+            color: var(--blue-950);
+        }
+
+        .role-btn.active-admin {
+            border-color: var(--emerald-600);
+            background: var(--emerald-50);
+            color: var(--emerald-700);
+        }
+
+        .text-input {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 2px solid var(--slate-200);
+            background: var(--slate-50);
+            color: var(--slate-900);
+            outline: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+        .text-input:focus {
+            border-color: var(--blue-700);
+            background: var(--white);
+        }
+
+        .error-text {
+            color: var(--rose-600);
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .btn-primary-gradient {
+            width: 100%;
+            min-height: 50px;
+            margin-top: 16px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, var(--blue-700), var(--emerald-600));
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
+        }
+
+        .btn-primary-gradient:active {
+            transform: scale(0.99);
+        }
+
+        /* =====================================================================
+           CABECERA FIJA SUPERIOR
+           ===================================================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(90deg, var(--blue-950) 0%, var(--blue-900) 60%, var(--teal-800) 100%);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 12px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38bdf8;
+        }
+
+        .sync-dot.online {
+            background: #34d399;
+        }
+
+        .sync-dot.syncing {
+            background: #fbbf24;
+        }
+
+        .sync-dot.offline {
+            background: #f87171;
+        }
+
+        .btn-switch-user {
+            min-height: 36px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .tabs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .tab-btn {
+            min-height: 44px;
+            padding: 6px 4px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #dbeafe;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .tab-btn.active-store {
+            background: var(--white);
+            color: var(--blue-950);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-btn.active-summary {
+            background: var(--emerald-500);
+            color: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-label-row {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            max-width: 100%;
+        }
+
+        .tab-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tab-count {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .tab-btn.active-store .tab-count {
+            background: var(--blue-100);
+            color: var(--blue-900);
+        }
+
+        .tab-btn.active-summary .tab-count {
+            background: var(--emerald-700);
+            color: var(--white);
+        }
+
+        .search-filter-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bfdbfe;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 36px 8px 36px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #bfdbfe;
+        }
+
+        .search-input:focus {
+            background: var(--white);
+            color: var(--slate-900);
+        }
+
+        .search-input:focus::placeholder {
+            color: var(--slate-400);
+        }
+
+        .clear-search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.25);
+            color: var(--white);
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .filter-btn {
+            min-height: 38px;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #dbeafe;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--emerald-500);
+            color: var(--white);
+            font-weight: 800;
+        }
+
+        @media (min-width: 680px) {
+            .header-inner {
+                padding: 12px 20px;
+            }
+            .tab-btn {
+                flex-direction: row;
+                gap: 6px;
+                font-size: 14px;
+            }
+            .search-filter-bar {
+                flex-direction: row;
+                align-items: center;
+            }
+            .filter-group {
+                display: flex;
+                flex-shrink: 0;
+            }
+            .filter-btn {
+                padding: 6px 14px;
+            }
+        }
+
+        /* =====================================================================
+           CONTENEDOR PRINCIPAL Y TARJETAS DE PRODUCTO
+           ===================================================================== */
+        .main-container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 14px 12px 48px;
+            flex: 1;
+        }
+
+        @media (min-width: 680px) {
+            .main-container {
+                padding: 20px;
+            }
+        }
+
+        .store-banner {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .store-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--blue-100);
+            color: var(--blue-900);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .store-heading {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-top: 2px;
+        }
+
+        .store-subtext {
+            font-size: 12px;
+            color: var(--slate-500);
+            margin-top: 2px;
+        }
+
+        .counter-box {
+            background: var(--emerald-50);
+            border: 1px solid var(--emerald-100);
+            border-radius: 14px;
+            padding: 8px 14px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .counter-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--emerald-700);
+            display: block;
+        }
+
+        .counter-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--emerald-600);
+        }
+
+        .counter-total {
+            font-size: 12px;
+            color: var(--slate-400);
+            font-weight: 600;
+        }
+
+        .products-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 2px solid var(--slate-200);
+            border-radius: 18px;
+            padding: 14px;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+        .product-card.is-needed {
+            background: var(--emerald-50);
+            border-color: var(--emerald-500);
+        }
+
+        .product-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .code-chip {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: var(--blue-50);
+            color: var(--blue-900);
+            border: 1px solid var(--blue-100);
+            flex-shrink: 0;
+        }
+
+        .product-card.is-needed .code-chip {
+            background: var(--emerald-100);
+            color: var(--emerald-700);
+            border-color: #a7f3d0;
+        }
+
+        .code-chip.no-code {
+            background: var(--slate-100);
+            color: var(--slate-400);
+            border-color: var(--slate-200);
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--slate-900);
+            line-height: 1.35;
+            word-break: break-word;
+            flex: 1;
+        }
+
+        .custom-badge {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 6px;
+            border-radius: 6px;
+            background: var(--blue-100);
+            color: var(--blue-900);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            vertical-align: middle;
+        }
+
+        .btn-delete-custom {
+            border: none;
+            background: transparent;
+            color: var(--slate-400);
+            padding: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .btn-delete-custom:hover {
+            background: var(--rose-50);
+            color: var(--rose-600);
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-choice {
+            min-height: 46px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid var(--slate-200);
+            transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+        }
+
+        .btn-choice:active {
+            transform: scale(0.98);
+        }
+
+        .btn-need-off {
+            background: var(--slate-100);
+            color: var(--slate-700);
+        }
+
+        .btn-need-on {
+            background: var(--emerald-600);
+            color: var(--white);
+            border-color: var(--emerald-600);
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+        }
+
+        .btn-noneed-on {
+            background: var(--slate-700);
+            color: var(--white);
+            border-color: var(--slate-700);
+        }
+
+        .btn-noneed-off {
+            background: var(--white);
+            color: var(--slate-500);
+        }
+
+        .qty-row {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #a7f3d0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--emerald-700);
+            white-space: nowrap;
+        }
+
+        .qty-input {
+            width: 100%;
+            min-height: 40px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid #6ee7b7;
+            background: var(--white);
+            color: var(--slate-900);
+            font-size: 15px;
+            outline: none;
+        }
+
+        .qty-input:focus {
+            border-color: var(--emerald-600);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+
+        /* =====================================================================
+           AÑADIR PRODUCTO Y RESTAURAR VALORES
+           ===================================================================== */
+        .add-card {
+            margin-top: 28px;
+            background: var(--white);
+            border: 2px dashed #93c5fd;
+            border-radius: 20px;
+            padding: 18px;
+        }
+
+        .add-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+
+        .add-desc {
+            font-size: 12px;
+            color: var(--slate-500);
+            margin-top: 2px;
+            margin-bottom: 14px;
+        }
+
+        .add-form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 680px) {
+            .add-form-grid {
+                grid-template-columns: 150px 1fr auto;
+                align-items: end;
+            }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--slate-600);
+            margin-bottom: 4px;
+        }
+
+        .btn-add-submit {
+            min-height: 48px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 14px;
+            background: var(--blue-700);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .reset-section {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--slate-200);
+            text-align: center;
+        }
+
+        .btn-reset-store {
+            width: 100%;
+            max-width: 360px;
+            min-height: 48px;
+            padding: 12px 20px;
+            border-radius: 14px;
+            border: 2px solid #fecdd3;
+            background: var(--white);
+            color: var(--rose-600);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-reset-store:active {
+            background: var(--rose-50);
+        }
+
+        .reset-hint {
+            font-size: 12px;
+            color: var(--slate-400);
+            margin-top: 8px;
+        }
+
+        /* =====================================================================
+           VISTA RESUMEN TOTAL
+           ===================================================================== */
+        .summary-header-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 680px) {
+            .summary-header-card {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .admin-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--emerald-100);
+            color: var(--emerald-700);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .btn-export-excel {
+            min-height: 48px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, var(--emerald-600), var(--teal-800));
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-box {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .stat-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--slate-500);
+        }
+
+        .stat-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--blue-800);
+            margin-top: 4px;
+        }
+
+        .stat-num.green {
+            color: var(--emerald-600);
+        }
+
+        .stat-time {
+            font-size: 11px;
+            color: var(--slate-400);
+            margin-top: 4px;
+        }
+
+        .table-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 680px;
+        }
+
+        th {
+            background: var(--blue-950);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 12px 14px;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--slate-100);
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: var(--blue-50);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .pill-yes {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 8px;
+            background: var(--emerald-100);
+            color: var(--emerald-700);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .pill-no {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            border-radius: 50%;
+            background: var(--slate-100);
+            color: var(--slate-400);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .pill-total {
+            display: inline-block;
+            width: 26px;
+            height: 26px;
+            line-height: 26px;
+            border-radius: 50%;
+            background: var(--blue-100);
+            color: var(--blue-900);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* =====================================================================
+           MODALES Y NOTIFICACIONES TOAST
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 380px;
+            padding: 22px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.28);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+
+        .modal-body {
+            font-size: 14px;
+            color: var(--slate-600);
+            margin-top: 8px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .btn-modal-cancel {
+            min-height: 44px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 12px;
+            background: var(--slate-100);
+            color: var(--slate-700);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-modal-confirm {
+            min-height: 44px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 12px;
+            background: var(--blue-700);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-modal-danger {
+            min-height: 44px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 12px;
+            background: var(--rose-600);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .empty-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 18px;
+            padding: 32px 16px;
+            text-align: center;
+        }
+
+        .toast-wrap {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            z-index: 120;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            background: var(--blue-950);
+            color: var(--white);
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .toast-item.success {
+            background: var(--emerald-700);
+        }
+
+        .config-banner {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #78350f;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE ACCESO INICIAL (RECORDADA EN CADA DISPOSITIVO) -->
+    <div id="login-screen" class="login-overlay">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-badge-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                        <rect x="9" y="3" width="6" height="4" rx="1"/>
+                        <path d="m9 14 2 2 4-4"/>
+                    </svg>
+                </div>
+                <h1 class="login-title">PEDIDO BEMALU</h1>
+                <p class="login-subtitle">Elige tu tienda o acceso y escribe tu contraseña. Quedará guardada en este dispositivo.</p>
+            </div>
+
+            <form id="login-form">
+                <span class="form-label">1. Selecciona tu acceso</span>
+                <div class="role-grid" id="login-role-grid">
+                    <button type="button" class="role-btn active" data-role="Garcilaso">Garcilaso</button>
+                    <button type="button" class="role-btn" data-role="Cava">Cava</button>
+                    <button type="button" class="role-btn" data-role="San Benito">San Benito</button>
+                    <button type="button" class="role-btn" data-role="Resumen">Resumen Total</button>
+                </div>
+
+                <label for="login-password-input" class="form-label">
+                    2. Contraseña de <span id="login-selected-label" style="color: var(--blue-700);">Garcilaso</span>
+                </label>
+                <input type="password" id="login-password-input" class="text-input" required autocomplete="current-password" placeholder="Escribe tu contraseña...">
+                <p id="login-error-msg" class="error-text hidden">Contraseña incorrecta. Inténtalo de nuevo.</p>
+
+                <button type="submit" class="btn-primary-gradient">Entrar y recordar dispositivo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CABECERA FIJA SUPERIOR -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="header-top">
+                <div class="brand-row">
+                    <h1 class="brand-title">PEDIDO BEMALU</h1>
+                    <span class="sync-pill" id="sync-pill">
+                        <span id="sync-dot" class="sync-dot"></span>
+                        <span id="sync-text">Listo</span>
+                    </span>
+                </div>
+
+                <button type="button" id="btn-open-logout" class="btn-switch-user" title="Cambiar de usuario">
+                    <span>Cambiar usuario</span>
+                </button>
+            </div>
+
+            <nav class="tabs-grid" aria-label="Tiendas y Resumen">
+                <button type="button" id="tab-Garcilaso" class="tab-btn" data-tab="Garcilaso">
+                    <span class="tab-label-row"><span id="lock-Garcilaso"></span><span class="tab-name">Garcilaso</span></span>
+                    <span id="badge-Garcilaso" class="tab-count">0</span>
+                </button>
+                <button type="button" id="tab-Cava" class="tab-btn" data-tab="Cava">
+                    <span class="tab-label-row"><span id="lock-Cava"></span><span class="tab-name">Cava</span></span>
+                    <span id="badge-Cava" class="tab-count">0</span>
+                </button>
+                <button type="button" id="tab-San Benito" class="tab-btn" data-tab="San Benito">
+                    <span class="tab-label-row"><span id="lock-San Benito"></span><span class="tab-name">San Benito</span></span>
+                    <span id="badge-San Benito" class="tab-count">0</span>
+                </button>
+                <button type="button" id="tab-Resumen" class="tab-btn" data-tab="Resumen">
+                    <span class="tab-label-row"><span id="lock-Resumen"></span><span class="tab-name">Resumen Total</span></span>
+                    <span id="badge-Resumen" class="tab-count">0</span>
+                </button>
+            </nav>
+
+            <div class="search-filter-bar">
+                <div class="search-wrap">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </span>
+                    <input type="text" id="search-input" class="search-input" placeholder="Buscar producto o código...">
+                    <button type="button" id="clear-search-btn" class="clear-search-btn hidden" aria-label="Borrar búsqueda">✕</button>
+                </div>
+
+                <div id="store-filter-pills" class="filter-group">
+                    <button type="button" id="filter-all" class="filter-btn active" data-filter="all">Todos</button>
+                    <button type="button" id="filter-needed" class="filter-btn" data-filter="needed">Necesito</button>
+                    <button type="button" id="filter-unmarked" class="filter-btn" data-filter="unmarked">Sin marcar</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+        <div id="supabase-config-banner" class="config-banner hidden">
+            <span>⚠️ Claves de Supabase pendientes: rellena SUPABASE_URL y SUPABASE_ANON_KEY en el código para sincronizar entre dispositivos.</span>
+        </div>
+
+        <!-- VISTA DE TIENDA INDIVIDUAL (GARCILASO / CAVA / SAN BENITO) -->
+        <section id="store-view">
+            <div class="store-banner">
+                <div>
+                    <span class="store-tag">Tienda activa</span>
+                    <h2 id="active-store-title" class="store-heading">Garcilaso</h2>
+                    <p id="store-last-updated" class="store-subtext">Pulsa NECESITO en los artículos a pedir</p>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-label">Necesito</span>
+                    <div>
+                        <span id="active-store-count" class="counter-value">0</span>
+                        <span class="counter-total">/ <span id="total-catalog-count">128</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="products-list" class="products-stack"></div>
+
+            <div id="empty-search-state" class="empty-card hidden">
+                <p style="font-weight: 800; color: var(--slate-800);">No se encontraron productos</p>
+                <p style="font-size: 13px; color: var(--slate-500); margin-top: 4px;">Prueba otro nombre o pulsa "Todos" para ver el catálogo completo.</p>
+                <button type="button" id="btn-reset-filters" class="btn-add-submit" style="margin-top: 14px;">Ver todos los productos</button>
+            </div>
+
+            <!-- Añadir nuevo producto al final -->
+            <div class="add-card">
+                <h3 class="add-title">+ Añadir producto nuevo</h3>
+                <p class="add-desc">Se añadirá al listado de las 3 tiendas y quedará marcado como pedido en esta tienda.</p>
+
+                <form id="add-product-form" class="add-form-grid">
+                    <div>
+                        <label for="new-product-code" class="field-label">Código (opcional)</label>
+                        <input type="text" id="new-product-code" class="text-input" placeholder="Ej: 604120">
+                    </div>
+                    <div>
+                        <label for="new-product-name" class="field-label">Nombre del producto *</label>
+                        <input type="text" id="new-product-name" class="text-input" required placeholder="Ej: DETERGENTE LIQUIDO 3L" style="text-transform: uppercase;">
+                    </div>
+                    <button type="submit" class="btn-add-submit">Añadir producto</button>
+                </form>
+            </div>
+
+            <!-- Restaurar valores abajo del todo -->
+            <div class="reset-section">
+                <button type="button" id="btn-open-reset" class="btn-reset-store">
+                    <span>↻</span>
+                    <span id="reset-btn-label">Restaurar valores de Garcilaso</span>
+                </button>
+                <p class="reset-hint">Reinicia únicamente los pedidos de esta pestaña sin afectar a las demás tiendas.</p>
+            </div>
+        </section>
+
+        <!-- VISTA DE RESUMEN TOTAL Y EXPORTACIÓN EXCEL -->
+        <section id="summary-view" class="hidden">
+            <div class="summary-header-card">
+                <div>
+                    <span class="admin-tag">Resumen Total</span>
+                    <h2 class="store-heading">Consolidado de Pedidos</h2>
+                    <p class="store-subtext">Listado unificado de productos solicitados por Garcilaso, Cava y San Benito.</p>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <button type="button" id="btn-toggle-summary-all" class="btn-modal-cancel">Mostrar todos</button>
+                    <button type="button" id="btn-export-excel" class="btn-export-excel">
+                        <span>⬇ Descargar Excel (.xls)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-title">Artículos Pedidos</span>
+                    <div id="stat-total" class="stat-num">0</div>
+                    <p class="stat-time">Únicos entre las 3 tiendas</p>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-title">Garcilaso</span>
+                    <div id="stat-Garcilaso" class="stat-num green">0</div>
+                    <p id="time-Garcilaso" class="stat-time">Sin cambios</p>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-title">Cava</span>
+                    <div id="stat-Cava" class="stat-num green">0</div>
+                    <p id="time-Cava" class="stat-time">Sin cambios</p>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-title">San Benito</span>
+                    <div id="stat-San Benito" class="stat-num green">0</div>
+                    <p id="time-San Benito" class="stat-time">Sin cambios</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Producto</th>
+                                <th class="text-center">Garcilaso</th>
+                                <th class="text-center">Cava</th>
+                                <th class="text-center">San Benito</th>
+                                <th class="text-center">Total</th>
+                                <th>Tiendas y Cantidades</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-tbody"></tbody>
+                    </table>
+                </div>
+                <div id="empty-summary-state" class="empty-card hidden" style="border: none;">
+                    <p style="font-weight: 800; color: var(--slate-800);">No hay productos pedidos todavía</p>
+                    <p style="font-size: 13px; color: var(--slate-500); margin-top: 4px;">Cuando alguna tienda pulse NECESITO, aparecerá aquí automáticamente.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODALES -->
+    <div id="unlock-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <h3 class="modal-title">Acceso protegido</h3>
+            <p class="modal-body">Introduce la contraseña de <strong id="unlock-target-name" style="color: var(--blue-800);">Cava</strong> para abrir esta pestaña.</p>
+            <form id="unlock-form" style="margin-top: 14px;">
+                <input type="password" id="unlock-password-input" class="text-input" required placeholder="Contraseña...">
+                <p id="unlock-error-msg" class="error-text hidden">Contraseña incorrecta.</p>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-unlock" class="btn-modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn-modal-confirm">Desbloquear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="reset-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <h3 class="modal-title" style="color: var(--rose-600);">Restaurar valores</h3>
+            <p class="modal-body">¿Seguro que quieres reiniciar todos los pedidos de <strong id="modal-store-name">Garcilaso</strong>? Las otras dos tiendas no cambiarán.</p>
+            <div class="modal-actions">
+                <button type="button" id="btn-cancel-reset" class="btn-modal-cancel">Cancelar</button>
+                <button type="button" id="btn-confirm-reset" class="btn-modal-danger">Sí, restaurar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="logout-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <h3 class="modal-title">Cambiar de usuario</h3>
+            <p class="modal-body">Se cerrará el acceso guardado en este dispositivo y volverá a pedir contraseña al entrar.</p>
+            <div class="modal-actions">
+                <button type="button" id="btn-cancel-logout" class="btn-modal-cancel">Cancelar</button>
+                <button type="button" id="btn-confirm-logout" class="btn-modal-confirm">Cambiar usuario</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-wrap"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =================================================================
+            // CONFIGURACIÓN DE SUPABASE (PEGA AQUÍ TU URL Y TU ANON PUBLIC KEY)
+            // =================================================================
+            const SUPABASE_URL = "https://jjuischvluqwmblddmrq.supabase.co";
+            const SUPABASE_ANON_KEY = "sb_publishable_1Kwd7YQR46mtyfel99HE7A_TvKr54Cw";
+            const SUPABASE_TABLE = "pedido_bemalu";
+            const SUPABASE_ROW_ID = "estado_actual";
+
+            function isSupabaseConfigured() {
+                return (
+                    typeof SUPABASE_URL === "string" &&
+                    SUPABASE_URL.startsWith("https://") &&
+                    !SUPABASE_URL.includes("PEGA_AQUI_") &&
+                    typeof SUPABASE_ANON_KEY === "string" &&
+                    SUPABASE_ANON_KEY.length > 20 &&
+                    !SUPABASE_ANON_KEY.includes("PEGA_AQUI_")
+                );
+            }
+
+            // 1. CONTRASEÑAS DE ACCESO
+            const PASSWORDS = {
+                "Garcilaso": "suma1",
+                "Cava": "suma12",
+                "San Benito": "suma123",
+                "Resumen": "admin"
+            };
+
+            const STORES = ["Garcilaso", "Cava", "San Benito"];
+            const STORE_KEYS = {
+                "Garcilaso": "garcilaso",
+                "Cava": "cava",
+                "San Benito": "san_benito"
+            };
+            const ALL_TABS = ["Garcilaso", "Cava", "San Benito", "Resumen"];
+
+            // 2. CATÁLOGO FILTRADO DEL PDF (128 PRODUCTOS, EXCLUYENDO LOS ROJOS)
+            const INITIAL_PRODUCTS = [
+                { id: "p_001", code: "602669", name: "ABIEMTADOR BLUE 250 ML. AGERUL" },
+                { id: "p_002", code: "603431", name: "ABIEMTADOR CITRICO 80 LAV. AGERUL" },
+                { id: "p_003", code: "602670", name: "ABIEMTADOR LOVE 250 ML. AGERUL" },
+                { id: "p_004", code: "600480", name: "ABIEMTADOR TAHITI 250 ML. AGERUL" },
+                { id: "p_005", code: "601678", name: "ACEITE JOHNSON'S ALOE V.300ML" },
+                { id: "p_006", code: "600761", name: "ACONDIC.ANIAN KERATINA 1000ML" },
+                { id: "p_007", code: "096324", name: "ACONDIC.ELVIVE SUAVIZ.DREAM" },
+                { id: "p_008", code: "", name: "ACONDICIONADOR BIFASICO" },
+                { id: "p_009", code: "", name: "AGUARRAS" },
+                { id: "p_010", code: "602354", name: "ALCOHOL CANNABIS 250ML." },
+                { id: "p_011", code: "", name: "ALCOHOL LIMPIEZA" },
+                { id: "p_012", code: "", name: "ALGODÓN O ESPONJA MAGICA" },
+                { id: "p_013", code: "600979", name: "ALMOHADILLA MUNDO FLORAL P/2 U." },
+                { id: "p_014", code: "603541", name: "AMB. THE FRUIT COMPANY FR/NATA" },
+                { id: "p_015", code: "603624", name: "AMB. THE FRUIT COMPANY COCHE" },
+                { id: "p_016", code: "603330", name: "AMBIENT. COOPERMATIC REC. NY" },
+                { id: "p_017", code: "603331", name: "AMBIENT. COOPERMATIC REC. PARIS" },
+                { id: "p_018", code: "045688", name: "AMBIENT.SOMAT LAVAV.DEO PERLS" },
+                { id: "p_019", code: "", name: "AMBIENTADOR ROPA" },
+                { id: "p_020", code: "", name: "ANTIOLOR FRIGORIFICO" },
+                { id: "p_021", code: "006999", name: "APRESTO TOKE JOHNSON SP. 500ML" },
+                { id: "p_022", code: "603329", name: "ARRIXACA LIMPIA TODO 1L" },
+                { id: "p_023", code: "602850", name: "B.BASURA MIHOGAR 50L 10U" },
+                { id: "p_024", code: "603283", name: "BAYETA CRISTALES PLA" },
+                { id: "p_025", code: "040483", name: "BAYETA SPONTEX ORIGINAL N3" },
+                { id: "p_026", code: "", name: "BLANCO NUCLEAR A MANO" },
+                { id: "p_027", code: "A45101", name: "BLANQUEADOR B.NUCLEAR LIQ.500ML" },
+                { id: "p_028", code: "", name: "BODY ATOPIC SKIN 300ML I ESPAÑOL" },
+                { id: "p_029", code: "003780", name: "BODY MILK NIVEA REAFIR.P.SECA" },
+                { id: "p_030", code: "", name: "BOLSA CUBITOS HIELOS" },
+                { id: "p_031", code: "", name: "CAJA PAÑUELOS KLEENEX" },
+                { id: "p_032", code: "602983", name: "CEPILLO FREGAR SALVAMANOS" },
+                { id: "p_033", code: "603637", name: "CEPILLO ORAL B PRO-3DWHITE" },
+                { id: "p_034", code: "080583", name: "CEPILLO ORAL B SHINY CLEAN 2U" },
+                { id: "p_035", code: "603664", name: "CEPILLO ORAL MEDIO VISION" },
+                { id: "p_036", code: "600210", name: "CERA HECHICERA 750 ML. ROJA" },
+                { id: "p_037", code: "601879", name: "CHAMPU EN SECO 200ML. BATISTE" },
+                { id: "p_038", code: "", name: "CHAMPU PIEL ATOPICAS" },
+                { id: "p_039", code: "602570", name: "Coletero espiral 3,5 cm - 5 unid" },
+                { id: "p_040", code: "602584", name: "Coletero mini algodón- 10 unid -" },
+                { id: "p_041", code: "003038", name: "COLONIA HENO DE PRAVIA 780ML" },
+                { id: "p_042", code: "003034", name: "COLONIA S-3 LEGRAIN 600ML" },
+                { id: "p_043", code: "603531", name: "COMPRESA EVAX COTTONLIKE ALAS" },
+                { id: "p_044", code: "600797", name: "COMPRESA INDASEC NOR.12U" },
+                { id: "p_045", code: "", name: "COMPRESA LIBERTY SUPERALAS" },
+                { id: "p_046", code: "", name: "CREMA MANOS DIADERMINE EUDERMINE ¿?" },
+                { id: "p_047", code: "", name: "CREMA NIVEA MEN" },
+                { id: "p_048", code: "600778", name: "CREMA SIN ACLARADO ELVIVE DREAM" },
+                { id: "p_049", code: "207933", name: "CREMA VEET DEPIL.MEN PIEL" },
+                { id: "p_050", code: "", name: "CUBO NORMAL BASICO" },
+                { id: "p_051", code: "", name: "DENTRIFICO LICOR DEL POLO" },
+                { id: "p_052", code: "", name: "DEO, ROLL ON INSTITUTO ESPAÑOL (ATOPICAS)" },
+                { id: "p_053", code: "900415", name: "DEO. BYLY SENSITIVE 200 ML" },
+                { id: "p_054", code: "603854", name: "DEO. BYLY TE VERDE 200 ML" },
+                { id: "p_055", code: "603856", name: "DEO. DOVE SPRAY 150 ML. MEN CARE" },
+                { id: "p_056", code: "900188", name: "DEO. MUM 50 ML. FRESH PINK" },
+                { id: "p_057", code: "603364", name: "DEO. MUM BRISA FRESH 75 ML 50+50%" },
+                { id: "p_058", code: "602797", name: "DEO. MUM BRISA FRESH SENSITIVE" },
+                { id: "p_059", code: "082457", name: "DEO.HENO DE PRAVIA SP.250ML" },
+                { id: "p_060", code: "045173", name: "DEO.MUM MEN ORIG.50ML" },
+                { id: "p_061", code: "080597", name: "DEO.NB ROLL ON TACTO PURO 50ML" },
+                { id: "p_062", code: "603855", name: "DEO.SANEX MEN FRESH PROTECT" },
+                { id: "p_063", code: "004461", name: "DEO.SANEX SENSIT.ROLL-ON 50ML" },
+                { id: "p_064", code: "093782", name: "DEO.SPRAY BABARIA PIES 150ML" },
+                { id: "p_065", code: "064053", name: "DESENGRASANTE MILAGRITO 1 L. PITORRO Y SPRAY" },
+                { id: "p_066", code: "", name: "DESODORANTE FA ROLL-ON (CARIBE)" },
+                { id: "p_067", code: "206918", name: "DETERG.DETERSOLIN PROTECT" },
+                { id: "p_068", code: "602844", name: "ESCOBA CARIÑOSA S/P" },
+                { id: "p_069", code: "", name: "ESPONJA BAÑO SCOTH BRITE (FOTO)" },
+                { id: "p_070", code: "601762", name: "ESPONJA DE RIZO MFX2" },
+                { id: "p_071", code: "601739", name: "ESPONJA JABON 24 UD. BEGOBAÑO" },
+                { id: "p_072", code: "", name: "ESPONJA YAK INCOLORA" },
+                { id: "p_073", code: "600984", name: "ESPUMA GILLETTE CLASICA 200 ML" },
+                { id: "p_074", code: "003627", name: "ESPUMA LA TOJA AFEI.250ML" },
+                { id: "p_075", code: "033395", name: "ESTROPAJO NANAS NIQUEL 21G" },
+                { id: "p_076", code: "603654", name: "FEBREZE DESINF. TEXTIL 500" },
+                { id: "p_077", code: "602679", name: "FREGASUELOS ASEVI CIAN 1,150ML" },
+                { id: "p_078", code: "602680", name: "FREGASUELOS ASEVI NARANJA" },
+                { id: "p_079", code: "601229", name: "FREGONA MICROFIBRA LIGERINA" },
+                { id: "p_080", code: "600229", name: "GAMUZA PLA ATRAPAPOLVO MOPA" },
+                { id: "p_081", code: "", name: "GEL DOVE BAÑO" },
+                { id: "p_082", code: "", name: "GEL HENO DE PRAVIA" },
+                { id: "p_083", code: "900573", name: "GEL I. ESPAÑOL AVENA 1250 ML." },
+                { id: "p_084", code: "601921", name: "GEL INST. ESPAÑOL P.ATOPICAS 500" },
+                { id: "p_085", code: "601923", name: "GEL INTIMO P.ATOPICAS 100ML" },
+                { id: "p_086", code: "", name: "GEL LATOJA" },
+                { id: "p_087", code: "042259", name: "GEL MAGNO CLASICO 600ML" },
+                { id: "p_088", code: "", name: "GEL TULIPAN NEGRO FRESA NATA, NUBE DE ALGODÓN" },
+                { id: "p_089", code: "603597", name: "GILLETTE MAQ. SENSOR3 COOL 4+1" },
+                { id: "p_090", code: "600628", name: "JABON AFEITAR 50 GR. LA TOJA" },
+                { id: "p_091", code: "603267", name: "JABON GLICERINA 2X125 GR. LIDA" },
+                { id: "p_092", code: "603351", name: "JABON HENO DE PRAVIA 2U 115GR" },
+                { id: "p_093", code: "900546", name: "JABON LAGARTO PAST. 250 GR." },
+                { id: "p_094", code: "", name: "JABON PALMOLIVE PACK 3" },
+                { id: "p_095", code: "081556", name: "LACA NELLY NOR.75ML" },
+                { id: "p_096", code: "211675", name: "LAVAV. MISTOL NEW ORIG.900ML" },
+                { id: "p_097", code: "", name: "LIMPIA PLATA THARNISHIEL" },
+                { id: "p_098", code: "600657", name: "LIMPIACRISTALES CRISTASOL 1 LITRO" },
+                { id: "p_099", code: "602511", name: "LIMPIADOR CASELLI ABRILLANTADOR" },
+                { id: "p_100", code: "054223", name: "LIMPIADOR TAIFOL AMON.1,4L+0,2L" },
+                { id: "p_101", code: "603121", name: "LIMPIADOR VIM CLOREX 850G" },
+                { id: "p_102", code: "", name: "LIMPIAMOPA SPRAY DORY" },
+                { id: "p_103", code: "600414", name: "LISTERINE 80 ML." },
+                { id: "p_104", code: "600414", name: "LISTERINE MENTOL 80 ML." },
+                { id: "p_105", code: "", name: "LOCION CUPEX" },
+                { id: "p_106", code: "600437", name: "PALO MANGO ANTIDESLIZANTE 1,4 M." },
+                { id: "p_107", code: "602029", name: "MANOPLA RIZO X2 FLORAL" },
+                { id: "p_108", code: "603129", name: "MIHOGAR TOALL. ATRAPACOLOR 20" },
+                { id: "p_109", code: "603857", name: "MOPA PLA ATRAPAPOLVO+10" },
+                { id: "p_110", code: "601975", name: "NANAS AJAX DESINFECTANTE 7 UD." },
+                { id: "p_111", code: "", name: "NIVEA ANTIEDAD POWER" },
+                { id: "p_112", code: "601731", name: "OXIGENO ACTIVO 1,5 L. LA SALUD" },
+                { id: "p_113", code: "092079", name: "PACK AL COLE NELLY ANTIPIOJOS" },
+                { id: "p_114", code: "", name: "PASTILLAS ANTIHUMEDAD" },
+                { id: "p_115", code: "603060", name: "PEGAMENTO BIC FIX STRONG 3GR" },
+                { id: "p_116", code: "601928", name: "PINZA BENT ROPA PLAST. 12 UD." },
+                { id: "p_117", code: "602932", name: "PINZA BETIK PLASTICO 12 UD." },
+                { id: "p_118", code: "061859", name: "PLUMERO PRONTO ATRAPAPOLVO" },
+                { id: "p_119", code: "601259", name: "QUITAMANCHAS FERROKIT 15 ML" },
+                { id: "p_120", code: "602843", name: "RASCAVIDRIO METALICO" },
+                { id: "p_121", code: "", name: "RECAMBIO WANADRY" },
+                { id: "p_122", code: "603083", name: "SUAVIZANTE LENOR 882 ML. FRECOR" },
+                { id: "p_123", code: "", name: "SUAVIZANTE VERNEL DELICADO" },
+                { id: "p_124", code: "", name: "TAIFOL PINO" },
+                { id: "p_125", code: "", name: "TALCO PIES" },
+                { id: "p_126", code: "", name: "VASELINA PERFUMADA" },
+                { id: "p_127", code: "", name: "BALLETA NEGRA ¿?¿??¿" },
+                { id: "p_128", code: "", name: "REPARADOR CEDAR CLARO Y OSCURO" }
+            ];
+
+            // 3. ALMACENAMIENTO LOCAL SEGURO CON RESPALDO EN RAM
+            const appId = "pedido-bemalu-supabase";
+            const AUTH_KEY = `bemalu_auth_${appId}`;
+            const DATA_KEY = `bemalu_data_${appId}`;
+            const PENDING_KEY = `bemalu_pending_${appId}`;
+            const ramStore = {};
+
+            function readStorage(key) {
+                try {
+                    const v = window.localStorage.getItem(key);
+                    return v !== null ? v : (ramStore[key] || null);
+                } catch (e) {
+                    return ramStore[key] || null;
+                }
+            }
+
+            function writeStorage(key, val) {
+                ramStore[key] = val;
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {}
+            }
+
+            function removeStorage(key) {
+                delete ramStore[key];
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (e) {}
+            }
+
+            // 4. ESTADO DE LA APLICACIÓN
+            const state = {
+                activeTab: "Garcilaso",
+                selectedLoginRole: "Garcilaso",
+                unlockedTabs: new Set(),
+                pendingUnlockTab: null,
+                searchQuery: "",
+                filterMode: "all",
+                summaryShowAll: false,
+                customProducts: [],
+                selections: {
+                    "Garcilaso": {},
+                    "Cava": {},
+                    "San Benito": {}
+                },
+                storeUpdatedAt: {
+                    "Garcilaso": null,
+                    "Cava": null,
+                    "San Benito": null
+                },
+                pendingSyncStores: new Set(),
+                pendingCustomSync: false
+            };
+
+            let cloud = null;
+            const qtyDebounce = {};
+            let retryInterval = null;
+            let realtimeSocket = null;
+            let realtimeReconnectTimer = null;
+            let lastRemoteHash = "";
+
+            function normalizeMap(raw) {
+                const clean = {};
+                if (!raw || typeof raw !== "object") return clean;
+                Object.keys(raw).forEach(pid => {
+                    const item = raw[pid];
+                    if (item && typeof item === "object") {
+                        const status = item.status || (item.needed ? "necesito" : "no_necesito");
+                        const needed = status === "necesito" || !!item.needed;
+                        clean[pid] = {
+                            status: needed ? "necesito" : "no_necesito",
+                            needed,
+                            qty: item.qty ? String(item.qty) : ""
+                        };
+                    }
+                });
+                return clean;
+            }
+
+            function saveLocalData() {
+                writeStorage(DATA_KEY, JSON.stringify({
+                    selections: state.selections,
+                    storeUpdatedAt: state.storeUpdatedAt,
+                    customProducts: state.customProducts
+                }));
+            }
+
+            function loadLocalData() {
+                try {
+                    const raw = readStorage(DATA_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed.selections) {
+                        STORES.forEach(s => {
+                            state.selections[s] = normalizeMap(parsed.selections[s]);
+                        });
+                    }
+                    if (parsed.storeUpdatedAt) {
+                        STORES.forEach(s => {
+                            state.storeUpdatedAt[s] = parsed.storeUpdatedAt[s] || null;
+                        });
+                    }
+                    if (Array.isArray(parsed.customProducts)) {
+                        state.customProducts = parsed.customProducts;
+                    }
+                } catch (e) {}
+            }
+
+            function savePending() {
+                writeStorage(PENDING_KEY, JSON.stringify({
+                    stores: Array.from(state.pendingSyncStores),
+                    custom: state.pendingCustomSync
+                }));
+            }
+
+            function loadPending() {
+                try {
+                    const raw = readStorage(PENDING_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed.stores)) {
+                        state.pendingSyncStores = new Set(parsed.stores);
+                    }
+                    state.pendingCustomSync = !!parsed.custom;
+                } catch (e) {}
+            }
+
+            function restoreDeviceAuth() {
+                try {
+                    const raw = readStorage(AUTH_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.role && PASSWORDS[parsed.role] === parsed.pass) {
+                        state.activeTab = parsed.role;
+                        state.unlockedTabs.add(parsed.role);
+                        document.getElementById("login-screen").classList.add("hidden");
+                    }
+                } catch (e) {}
+            }
+
+            // 5. SINCRONIZACIÓN CON SUPABASE (REST + REALTIME)
+            function getRestEndpoint(queryParams) {
+                const base = SUPABASE_URL.replace(/\/+$/, "");
+                return `${base}/rest/v1/${SUPABASE_TABLE}${queryParams || ""}`;
+            }
+
+            function getRestHeaders(preferHeader) {
+                const headers = {
+                    "apikey": SUPABASE_ANON_KEY,
+                    "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+                    "Content-Type": "application/json"
+                };
+                if (preferHeader) {
+                    headers["Prefer"] = preferHeader;
+                }
+                return headers;
+            }
+
+            function buildCloudPayload() {
+                return {
+                    tiendas: {
+                        garcilaso: state.selections["Garcilaso"] || {},
+                        cava: state.selections["Cava"] || {},
+                        san_benito: state.selections["San Benito"] || {}
+                    },
+                    actualizado: {
+                        garcilaso: state.storeUpdatedAt["Garcilaso"] || null,
+                        cava: state.storeUpdatedAt["Cava"] || null,
+                        san_benito: state.storeUpdatedAt["San Benito"] || null
+                    },
+                    productos_extra: state.customProducts || []
+                };
+            }
+
+            function applyRemoteData(dataObj) {
+                if (!dataObj || typeof dataObj !== "object") return;
+                const serialized = JSON.stringify(dataObj);
+                if (serialized === lastRemoteHash && state.pendingSyncStores.size === 0 && !state.pendingCustomSync) {
+                    return;
+                }
+                lastRemoteHash = serialized;
+
+                const cloudTiendas = dataObj.tiendas || {};
+                const cloudActualizado = dataObj.actualizado || {};
+
+                STORES.forEach(store => {
+                    if (state.pendingSyncStores.has(store)) return;
+                    const sKey = STORE_KEYS[store];
+                    if (cloudTiendas[sKey]) {
+                        state.selections[store] = normalizeMap(cloudTiendas[sKey]);
+                    }
+                    if (cloudActualizado[sKey] !== undefined) {
+                        state.storeUpdatedAt[store] = cloudActualizado[sKey];
+                    }
+                });
+
+                if (!state.pendingCustomSync && Array.isArray(dataObj.productos_extra)) {
+                    state.customProducts = [...dataObj.productos_extra].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                }
+
+                saveLocalData();
+                renderAll();
+            }
+
+            async function fetchLatestFromSupabase() {
+                const url = getRestEndpoint(`?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=id,data,updated_at`);
+                const res = await fetch(url, {
+                    method: "GET",
+                    headers: getRestHeaders()
+                });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                const rows = await res.json();
+                if (!Array.isArray(rows) || rows.length === 0) {
+                    // Inicializar fila si aún no existe y tenemos datos o vacío
+                    await upsertCloudState(buildCloudPayload());
+                    return;
+                }
+                const rowData = rows[0].data || {};
+                applyRemoteData(rowData);
+            }
+
+            async function upsertCloudState(payload) {
+                const url = getRestEndpoint(`?on_conflict=id`);
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: getRestHeaders("resolution=merge-duplicates,return=representation"),
+                    body: JSON.stringify([{
+                        id: SUPABASE_ROW_ID,
+                        data: payload,
+                        updated_at: new Date().toISOString()
+                    }])
+                });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                lastRemoteHash = JSON.stringify(payload);
+            }
+
+            function connectRealtimeSupabase() {
+                if (!isSupabaseConfigured() || typeof WebSocket === "undefined") return;
+                try {
+                    if (realtimeSocket) {
+                        realtimeSocket.close();
+                        realtimeSocket = null;
+                    }
+                    const wsUrl = SUPABASE_URL.replace(/^https?:\/\//, "wss://").replace(/\/+$/, "") +
+                        `/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_ANON_KEY)}&vsn=1.0.0`;
+
+                    const ws = new WebSocket(wsUrl);
+                    realtimeSocket = ws;
+
+                    ws.onopen = () => {
+                        ws.send(JSON.stringify({
+                            topic: `realtime:public:${SUPABASE_TABLE}`,
+                            event: "phx_join",
+                            payload: {
+                                config: {
+                                    postgres_changes: [{
+                                        event: "*",
+                                        schema: "public",
+                                        table: SUPABASE_TABLE
+                                    }]
+                                }
+                            },
+                            ref: "1"
+                        }));
+                    };
+
+                    ws.onmessage = (evt) => {
+                        try {
+                            const msg = JSON.parse(evt.data);
+                            const rec = msg?.payload?.data?.record;
+                            if (rec && rec.id === SUPABASE_ROW_ID && rec.data) {
+                                applyRemoteData(rec.data);
+                                if (state.pendingSyncStores.size === 0 && !state.pendingCustomSync) {
+                                    setSyncStatus("online", "Sincronizado ✓");
+                                }
+                            }
+                        } catch (e) {}
+                    };
+
+                    ws.onclose = () => {
+                        if (!realtimeReconnectTimer && isSupabaseConfigured()) {
+                            realtimeReconnectTimer = setTimeout(() => {
+                                realtimeReconnectTimer = null;
+                                connectRealtimeSupabase();
+                            }, 8000);
+                        }
+                    };
+                } catch (e) {}
+            }
+
+            async function connectCloudBackground() {
+                const banner = document.getElementById("supabase-config-banner");
+                if (!isSupabaseConfigured()) {
+                    if (banner) banner.classList.remove("hidden");
+                    setSyncStatus("offline", "Modo local (configura Supabase)");
+                    return;
+                }
+                if (banner) banner.classList.add("hidden");
+
+                setSyncStatus("syncing", "Sincronizando...");
+
+                const timeout = new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error("Tiempo de espera agotado")), 6000)
+                );
+
+                try {
+                    const task = (async () => {
+                        await fetchLatestFromSupabase();
+                        if (state.pendingSyncStores.size > 0 || state.pendingCustomSync) {
+                            await syncPendingQueue();
+                        } else {
+                            setSyncStatus("online", "Sincronizado ✓");
+                        }
+                        if (retryInterval) {
+                            clearInterval(retryInterval);
+                            retryInterval = null;
+                        }
+                        connectRealtimeSupabase();
+                    })();
+
+                    await Promise.race([task, timeout]);
+                } catch (e) {
+                    setSyncStatus("offline", "Modo local (sin red)");
+                    if (!retryInterval) {
+                        retryInterval = setInterval(() => {
+                            if (navigator.onLine !== false && isSupabaseConfigured()) {
+                                connectCloudBackground();
+                            }
+                        }, 10000);
+                    }
+                }
+            }
+
+            async function syncPendingQueue() {
+                if (!isSupabaseConfigured()) return;
+                setSyncStatus("syncing", "Guardando...");
+                try {
+                    // Leer estado más reciente y fusionar tiendas/productos pendientes para no pisar otras tiendas
+                    const url = getRestEndpoint(`?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=data`);
+                    const res = await fetch(url, { method: "GET", headers: getRestHeaders() });
+                    let remoteData = {};
+                    if (res.ok) {
+                        const rows = await res.json();
+                        if (Array.isArray(rows) && rows[0] && rows[0].data) {
+                            remoteData = rows[0].data;
+                        }
+                    }
+
+                    const merged = {
+                        tiendas: {
+                            garcilaso: state.pendingSyncStores.has("Garcilaso")
+                                ? (state.selections["Garcilaso"] || {})
+                                : (remoteData.tiendas?.garcilaso || state.selections["Garcilaso"] || {}),
+                            cava: state.pendingSyncStores.has("Cava")
+                                ? (state.selections["Cava"] || {})
+                                : (remoteData.tiendas?.cava || state.selections["Cava"] || {}),
+                            san_benito: state.pendingSyncStores.has("San Benito")
+                                ? (state.selections["San Benito"] || {})
+                                : (remoteData.tiendas?.san_benito || state.selections["San Benito"] || {})
+                        },
+                        actualizado: {
+                            garcilaso: state.storeUpdatedAt["Garcilaso"] || remoteData.actualizado?.garcilaso || null,
+                            cava: state.storeUpdatedAt["Cava"] || remoteData.actualizado?.cava || null,
+                            san_benito: state.storeUpdatedAt["San Benito"] || remoteData.actualizado?.san_benito || null
+                        },
+                        productos_extra: state.pendingCustomSync
+                            ? (state.customProducts || [])
+                            : (Array.isArray(remoteData.productos_extra) ? remoteData.productos_extra : (state.customProducts || []))
+                    };
+
+                    await upsertCloudState(merged);
+                    state.pendingSyncStores.clear();
+                    state.pendingCustomSync = false;
+                    savePending();
+                    setSyncStatus("online", "Sincronizado ✓");
+                } catch (e) {
+                    setSyncStatus("offline", "Modo local (sin red)");
+                }
+            }
+
+            async function persistProductAtomic(store, productId, entryObj) {
+                const now = Date.now();
+                state.storeUpdatedAt[store] = now;
+                saveLocalData();
+
+                if (!isSupabaseConfigured()) {
+                    setSyncStatus("offline", "Modo local (configura Supabase)");
+                    return;
+                }
+
+                setSyncStatus("syncing", "Guardando...");
+                try {
+                    const url = getRestEndpoint(`?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=data`);
+                    const res = await fetch(url, { method: "GET", headers: getRestHeaders() });
+                    let currentData = buildCloudPayload();
+                    if (res.ok) {
+                        const rows = await res.json();
+                        if (Array.isArray(rows) && rows[0] && rows[0].data) {
+                            currentData = rows[0].data;
+                        }
+                    }
+
+                    const sKey = STORE_KEYS[store];
+                    const tiendasObj = Object.assign({}, currentData.tiendas || {});
+                    const storeMap = Object.assign({}, tiendasObj[sKey] || {});
+
+                    if (entryObj) {
+                        storeMap[productId] = entryObj;
+                    } else {
+                        delete storeMap[productId];
+                    }
+
+                    tiendasObj[sKey] = storeMap;
+                    const actualizadoObj = Object.assign({}, currentData.actualizado || {});
+                    actualizadoObj[sKey] = now;
+
+                    const nextPayload = Object.assign({}, currentData, {
+                        tiendas: tiendasObj,
+                        actualizado: actualizadoObj,
+                        productos_extra: state.customProducts || currentData.productos_extra || []
+                    });
+
+                    await upsertCloudState(nextPayload);
+                    state.pendingSyncStores.delete(store);
+                    savePending();
+                    setSyncStatus("online", "Sincronizado ✓");
+                } catch (e) {
+                    state.pendingSyncStores.add(store);
+                    savePending();
+                    setSyncStatus("offline", "Modo local (sin red)");
+                }
+            }
+
+            async function persistStoreFull(store) {
+                const now = Date.now();
+                state.storeUpdatedAt[store] = now;
+                saveLocalData();
+
+                if (!isSupabaseConfigured()) {
+                    setSyncStatus("offline", "Modo local (configura Supabase)");
+                    return;
+                }
+
+                setSyncStatus("syncing", "Guardando...");
+                try {
+                    const url = getRestEndpoint(`?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=data`);
+                    const res = await fetch(url, { method: "GET", headers: getRestHeaders() });
+                    let currentData = buildCloudPayload();
+                    if (res.ok) {
+                        const rows = await res.json();
+                        if (Array.isArray(rows) && rows[0] && rows[0].data) {
+                            currentData = rows[0].data;
+                        }
+                    }
+
+                    const sKey = STORE_KEYS[store];
+                    const tiendasObj = Object.assign({}, currentData.tiendas || {});
+                    tiendasObj[sKey] = state.selections[store] || {};
+
+                    const actualizadoObj = Object.assign({}, currentData.actualizado || {});
+                    actualizadoObj[sKey] = now;
+
+                    const nextPayload = Object.assign({}, currentData, {
+                        tiendas: tiendasObj,
+                        actualizado: actualizadoObj,
+                        productos_extra: state.customProducts || currentData.productos_extra || []
+                    });
+
+                    await upsertCloudState(nextPayload);
+                    state.pendingSyncStores.delete(store);
+                    savePending();
+                    setSyncStatus("online", "Sincronizado ✓");
+                } catch (e) {
+                    state.pendingSyncStores.add(store);
+                    savePending();
+                    setSyncStatus("offline", "Modo local (sin red)");
+                }
+            }
+
+            async function persistCustomProducts() {
+                saveLocalData();
+                if (!isSupabaseConfigured()) {
+                    setSyncStatus("offline", "Modo local (configura Supabase)");
+                    return;
+                }
+
+                setSyncStatus("syncing", "Guardando...");
+                try {
+                    const url = getRestEndpoint(`?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=data`);
+                    const res = await fetch(url, { method: "GET", headers: getRestHeaders() });
+                    let currentData = buildCloudPayload();
+                    if (res.ok) {
+                        const rows = await res.json();
+                        if (Array.isArray(rows) && rows[0] && rows[0].data) {
+                            currentData = rows[0].data;
+                        }
+                    }
+
+                    const nextPayload = Object.assign({}, currentData, {
+                        productos_extra: state.customProducts
+                    });
+
+                    await upsertCloudState(nextPayload);
+                    state.pendingCustomSync = false;
+                    savePending();
+                    setSyncStatus("online", "Sincronizado ✓");
+                } catch (e) {
+                    state.pendingCustomSync = true;
+                    savePending();
+                    setSyncStatus("offline", "Modo local (sin red)");
+                }
+            }
+
+            function setSyncStatus(mode, text) {
+                const dot = document.getElementById("sync-dot");
+                const lbl = document.getElementById("sync-text");
+                if (dot) dot.className = "sync-dot" + (mode ? " " + mode : "");
+                if (lbl) lbl.textContent = text;
+            }
+
+            // 6. GESTIÓN DE EVENTOS E INTERACCIÓN
+            function bindEvents() {
+                document.getElementById("login-role-grid").addEventListener("click", (e) => {
+                    const btn = e.target.closest(".role-btn");
+                    if (!btn) return;
+                    const role = btn.getAttribute("data-role");
+                    state.selectedLoginRole = role;
+                    document.getElementById("login-selected-label").textContent = role === "Resumen" ? "Resumen Total" : role;
+                    document.getElementById("login-error-msg").classList.add("hidden");
+
+                    document.querySelectorAll(".role-btn").forEach(b => {
+                        b.classList.remove("active", "active-admin");
+                        if (b.getAttribute("data-role") === role) {
+                            b.classList.add(role === "Resumen" ? "active-admin" : "active");
+                        }
+                    });
+                    const inp = document.getElementById("login-password-input");
+                    inp.value = "";
+                    inp.focus();
+                });
+
+                document.getElementById("login-form").addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const role = state.selectedLoginRole;
+                    const inp = document.getElementById("login-password-input");
+                    const pass = inp.value.trim();
+
+                    if (PASSWORDS[role] && pass === PASSWORDS[role]) {
+                        state.activeTab = role;
+                        state.unlockedTabs.add(role);
+                        writeStorage(AUTH_KEY, JSON.stringify({ role, pass }));
+                        document.getElementById("login-error-msg").classList.add("hidden");
+                        document.getElementById("login-screen").classList.add("hidden");
+                        inp.value = "";
+                        renderAll();
+                        showToast(`Acceso guardado para ${role === "Resumen" ? "Resumen Total" : role}`, "success");
+                    } else {
+                        document.getElementById("login-error-msg").classList.remove("hidden");
+                        inp.select();
+                    }
+                });
+
+                ALL_TABS.forEach(tab => {
+                    document.getElementById(`tab-${tab}`).addEventListener("click", () => {
+                        if (state.unlockedTabs.has(tab)) {
+                            state.activeTab = tab;
+                            renderAll();
+                            window.scrollTo(0, 0);
+                            return;
+                        }
+                        state.pendingUnlockTab = tab;
+                        document.getElementById("unlock-target-name").textContent = tab === "Resumen" ? "Resumen Total" : tab;
+                        document.getElementById("unlock-error-msg").classList.add("hidden");
+                        const inp = document.getElementById("unlock-password-input");
+                        inp.value = "";
+                        document.getElementById("unlock-modal").classList.remove("hidden");
+                        setTimeout(() => inp.focus(), 40);
+                    });
+                });
+
+                document.getElementById("btn-cancel-unlock").addEventListener("click", () => {
+                    state.pendingUnlockTab = null;
+                    document.getElementById("unlock-modal").classList.add("hidden");
+                });
+
+                document.getElementById("unlock-form").addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const target = state.pendingUnlockTab;
+                    if (!target) return;
+                    const inp = document.getElementById("unlock-password-input");
+                    if (PASSWORDS[target] && inp.value.trim() === PASSWORDS[target]) {
+                        state.unlockedTabs.add(target);
+                        state.activeTab = target;
+                        state.pendingUnlockTab = null;
+                        document.getElementById("unlock-modal").classList.add("hidden");
+                        renderAll();
+                        window.scrollTo(0, 0);
+                        showToast(`Pestaña ${target === "Resumen" ? "Resumen Total" : target} desbloqueada`, "success");
+                    } else {
+                        document.getElementById("unlock-error-msg").classList.remove("hidden");
+                        inp.select();
+                    }
+                });
+
+                document.getElementById("btn-open-logout").addEventListener("click", () => {
+                    document.getElementById("logout-modal").classList.remove("hidden");
+                });
+                document.getElementById("btn-cancel-logout").addEventListener("click", () => {
+                    document.getElementById("logout-modal").classList.add("hidden");
+                });
+                document.getElementById("btn-confirm-logout").addEventListener("click", () => {
+                    document.getElementById("logout-modal").classList.add("hidden");
+                    removeStorage(AUTH_KEY);
+                    state.unlockedTabs.clear();
+                    document.getElementById("login-password-input").value = "";
+                    document.getElementById("login-error-msg").classList.add("hidden");
+                    document.getElementById("login-screen").classList.remove("hidden");
+                });
+
+                const searchInput = document.getElementById("search-input");
+                const clearSearchBtn = document.getElementById("clear-search-btn");
+                searchInput.addEventListener("input", () => {
+                    state.searchQuery = searchInput.value;
+                    clearSearchBtn.classList.toggle("hidden", state.searchQuery.trim().length === 0);
+                    renderAll();
+                });
+
+                clearSearchBtn.addEventListener("click", () => {
+                    searchInput.value = "";
+                    state.searchQuery = "";
+                    clearSearchBtn.classList.add("hidden");
+                    renderAll();
+                    searchInput.focus();
+                });
+
+                document.getElementById("store-filter-pills").addEventListener("click", (e) => {
+                    const btn = e.target.closest(".filter-btn");
+                    if (!btn) return;
+                    state.filterMode = btn.getAttribute("data-filter");
+                    renderAll();
+                });
+
+                document.getElementById("btn-reset-filters").addEventListener("click", () => {
+                    state.filterMode = "all";
+                    searchInput.value = "";
+                    state.searchQuery = "";
+                    clearSearchBtn.classList.add("hidden");
+                    renderAll();
+                });
+
+                const productsList = document.getElementById("products-list");
+                productsList.addEventListener("click", (e) => {
+                    const actionBtn = e.target.closest("[data-action]");
+                    if (!actionBtn) return;
+                    const action = actionBtn.getAttribute("data-action");
+                    const pid = actionBtn.getAttribute("data-id");
+
+                    if (action === "need") {
+                        setProductStatus(pid, "necesito");
+                    } else if (action === "noneed") {
+                        setProductStatus(pid, "no_necesito");
+                    } else if (action === "delete-custom") {
+                        deleteCustomProduct(pid);
+                    }
+                });
+
+                productsList.addEventListener("input", (e) => {
+                    const qtyInp = e.target.closest("[data-qty-id]");
+                    if (!qtyInp) return;
+                    const pid = qtyInp.getAttribute("data-qty-id");
+                    updateProductQty(pid, qtyInp.value);
+                });
+
+                document.getElementById("add-product-form").addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const codeInp = document.getElementById("new-product-code");
+                    const nameInp = document.getElementById("new-product-name");
+                    const code = codeInp.value.trim().toUpperCase();
+                    const name = nameInp.value.trim().toUpperCase();
+                    if (!name) return;
+
+                    codeInp.value = "";
+                    nameInp.value = "";
+
+                    const newId = "custom_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+                    const newItem = {
+                        id: newId,
+                        code,
+                        name,
+                        isCustom: true,
+                        createdAt: Date.now()
+                    };
+
+                    state.customProducts.push(newItem);
+                    await persistCustomProducts();
+                    await setProductStatus(newId, "necesito");
+                    showToast(`"${name}" añadido`, "success");
+                });
+
+                document.getElementById("btn-open-reset").addEventListener("click", () => {
+                    if (!STORES.includes(state.activeTab)) return;
+                    document.getElementById("modal-store-name").textContent = state.activeTab;
+                    document.getElementById("reset-modal").classList.remove("hidden");
+                });
+
+                document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+                    document.getElementById("reset-modal").classList.add("hidden");
+                });
+
+                document.getElementById("btn-confirm-reset").addEventListener("click", async () => {
+                    document.getElementById("reset-modal").classList.add("hidden");
+                    const store = state.activeTab;
+                    if (!STORES.includes(store)) return;
+                    state.selections[store] = {};
+                    renderAll();
+                    await persistStoreFull(store);
+                    showToast(`Valores de ${store} restaurados`, "success");
+                });
+
+                document.getElementById("btn-toggle-summary-all").addEventListener("click", (e) => {
+                    state.summaryShowAll = !state.summaryShowAll;
+                    e.target.textContent = state.summaryShowAll ? "Ver solo pedidos" : "Mostrar todos";
+                    renderAll();
+                });
+
+                document.getElementById("btn-export-excel").addEventListener("click", exportToExcel);
+
+                window.addEventListener("online", () => {
+                    if (isSupabaseConfigured()) {
+                        syncPendingQueue().then(() => connectRealtimeSupabase());
+                    }
+                });
+
+                window.addEventListener("offline", () => {
+                    setSyncStatus("offline", "Modo local (sin red)");
+                });
+            }
+
+            // 7. OPERACIONES SOBRE PRODUCTOS
+            function getAllProducts() {
+                return INITIAL_PRODUCTS.concat(state.customProducts);
+            }
+
+            async function setProductStatus(productId, status) {
+                const store = state.activeTab;
+                if (!STORES.includes(store)) return;
+
+                const map = Object.assign({}, state.selections[store]);
+                const current = map[productId];
+                let updatedEntry = null;
+
+                if (status === "necesito") {
+                    if (current && current.status === "necesito") {
+                        delete map[productId];
+                    } else {
+                        const prevQty = current ? current.qty : "";
+                        updatedEntry = { status: "necesito", needed: true, qty: prevQty };
+                        map[productId] = updatedEntry;
+                    }
+                } else if (status === "no_necesito") {
+                    if (current && current.status === "no_necesito") {
+                        delete map[productId];
+                    } else {
+                        updatedEntry = { status: "no_necesito", needed: false, qty: "" };
+                        map[productId] = updatedEntry;
+                    }
+                }
+
+                state.selections[store] = map;
+                renderAll();
+                await persistProductAtomic(store, productId, updatedEntry);
+            }
+
+            function updateProductQty(productId, qtyVal) {
+                const store = state.activeTab;
+                if (!STORES.includes(store)) return;
+
+                const map = Object.assign({}, state.selections[store]);
+                const updatedEntry = { status: "necesito", needed: true, qty: qtyVal };
+                map[productId] = updatedEntry;
+                state.selections[store] = map;
+                saveLocalData();
+
+                const timerKey = `${store}_${productId}`;
+                clearTimeout(qtyDebounce[timerKey]);
+                qtyDebounce[timerKey] = setTimeout(() => {
+                    persistProductAtomic(store, productId, updatedEntry);
+                }, 400);
+            }
+
+            async function deleteCustomProduct(productId) {
+                const item = state.customProducts.find(p => p.id === productId);
+                const label = item ? item.name : "Producto";
+
+                state.customProducts = state.customProducts.filter(p => p.id !== productId);
+                STORES.forEach(s => {
+                    if (state.selections[s] && state.selections[s][productId]) {
+                        delete state.selections[s][productId];
+                    }
+                });
+                saveLocalData();
+                renderAll();
+                showToast(`"${label}" eliminado`);
+
+                await persistCustomProducts();
+                for (const s of STORES) {
+                    await persistProductAtomic(s, productId, null);
+                }
+            }
+
+            // 8. RENDERIZADO DE VISTAS
+            function renderAll() {
+                updateTabs();
+
+                const isSummary = state.activeTab === "Resumen";
+                document.getElementById("store-view").classList.toggle("hidden", isSummary);
+                document.getElementById("summary-view").classList.toggle("hidden", !isSummary);
+                document.getElementById("store-filter-pills").classList.toggle("hidden", isSummary);
+
+                if (isSummary) {
+                    renderSummary();
+                } else {
+                    renderStore();
+                }
+            }
+
+            function updateTabs() {
+                const allProducts = getAllProducts();
+                const validIds = new Set(allProducts.map(p => p.id));
+                const unionIds = new Set();
+
+                STORES.forEach(s => {
+                    const map = state.selections[s] || {};
+                    let count = 0;
+                    Object.keys(map).forEach(pid => {
+                        if (map[pid] && map[pid].needed && validIds.has(pid)) {
+                            count++;
+                            unionIds.add(pid);
+                        }
+                    });
+                    document.getElementById(`badge-${s}`).textContent = count;
+                });
+
+                document.getElementById("badge-Resumen").textContent = unionIds.size;
+
+                ALL_TABS.forEach(tab => {
+                    const btn = document.getElementById(`tab-${tab}`);
+                    const lockEl = document.getElementById(`lock-${tab}`);
+                    const unlocked = state.unlockedTabs.has(tab);
+                    lockEl.textContent = unlocked ? "" : "🔒";
+
+                    btn.classList.remove("active-store", "active-summary");
+                    if (state.activeTab === tab) {
+                        btn.classList.add(tab === "Resumen" ? "active-summary" : "active-store");
+                    }
+                });
+
+                document.querySelectorAll(".filter-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.getAttribute("data-filter") === state.filterMode);
+                });
+            }
+
+            function renderStore() {
+                const store = state.activeTab;
+                const map = state.selections[store] || {};
+                const allProducts = getAllProducts();
+
+                document.getElementById("active-store-title").textContent = store;
+                document.getElementById("reset-btn-label").textContent = `Restaurar valores de ${store}`;
+                document.getElementById("total-catalog-count").textContent = allProducts.length;
+
+                const ts = state.storeUpdatedAt[store];
+                document.getElementById("store-last-updated").textContent = ts
+                    ? `Último cambio: ${formatDate(ts)}`
+                    : "Pulsa NECESITO en los artículos a pedir";
+
+                const neededCount = allProducts.filter(p => !!(map[p.id] && map[p.id].needed)).length;
+                document.getElementById("active-store-count").textContent = neededCount;
+
+                const q = state.searchQuery.trim().toLowerCase();
+                const filtered = allProducts.filter(p => {
+                    const entry = map[p.id];
+                    const isNeeded = !!(entry && (entry.status === "necesito" || entry.needed));
+                    const isMarked = !!entry;
+                    if (state.filterMode === "needed" && !isNeeded) return false;
+                    if (state.filterMode === "unmarked" && isMarked) return false;
+                    if (!q) return true;
+                    return p.name.toLowerCase().includes(q) || (p.code || "").toLowerCase().includes(q);
+                });
+
+                const listEl = document.getElementById("products-list");
+                const emptyEl = document.getElementById("empty-search-state");
+
+                if (filtered.length === 0) {
+                    listEl.innerHTML = "";
+                    emptyEl.classList.remove("hidden");
+                    return;
+                }
+                emptyEl.classList.add("hidden");
+
+                const activeEl = document.activeElement;
+                const activeQtyId = activeEl && activeEl.getAttribute ? activeEl.getAttribute("data-qty-id") : null;
+                const activeQtyVal = activeQtyId ? activeEl.value : "";
+                const activePos = activeQtyId ? activeEl.selectionStart : null;
+
+                listEl.innerHTML = filtered.map(p => {
+                    const entry = map[p.id];
+                    const isNeeded = !!(entry && (entry.status === "necesito" || entry.needed));
+                    const isNoNeed = !!(entry && entry.status === "no_necesito");
+                    const qty = entry ? entry.qty : "";
+
+                    const codeBadge = p.code
+                        ? `<span class="code-chip">${escapeHtml(p.code)}</span>`
+                        : `<span class="code-chip no-code">S/C</span>`;
+
+                    const delBtn = p.isCustom
+                        ? `<button type="button" class="btn-delete-custom" data-action="delete-custom" data-id="${p.id}" title="Eliminar">✕</button>`
+                        : "";
+
+                    return `
+                    <article class="product-card ${isNeeded ? "is-needed" : ""}">
+                        <div class="product-top">
+                            ${codeBadge}
+                            <h3 class="product-title">
+                                ${escapeHtml(p.name)}
+                                ${p.isCustom ? '<span class="custom-badge">Nuevo</span>' : ""}
+                            </h3>
+                            ${delBtn}
+                        </div>
+
+                        <div class="action-grid">
+                            <button type="button" data-action="need" data-id="${p.id}" class="btn-choice ${isNeeded ? "btn-need-on" : "btn-need-off"}">
+                                <span>✓ NECESITO</span>
+                            </button>
+                            <button type="button" data-action="noneed" data-id="${p.id}" class="btn-choice ${isNoNeed ? "btn-noneed-on" : "btn-noneed-off"}">
+                                <span>${isNoNeed ? "✕ NO NECESITO" : "NO NECESITO"}</span>
+                            </button>
+                        </div>
+
+                        ${isNeeded ? `
+                        <div class="qty-row">
+                            <label class="qty-label" for="qty-${p.id}">Cantidad:</label>
+                            <input type="text" id="qty-${p.id}" data-qty-id="${p.id}" class="qty-input" value="${escapeHtml(qty)}" placeholder="Opcional (ej. 2 cajas)">
+                        </div>` : ""}
+                    </article>`;
+                }).join("");
+
+                if (activeQtyId) {
+                    const restored = listEl.querySelector(`[data-qty-id="${activeQtyId}"]`);
+                    if (restored) {
+                        restored.value = activeQtyVal;
+                        restored.focus();
+                        if (typeof activePos === "number") {
+                            restored.setSelectionRange(activePos, activePos);
+                        }
+                    }
+                }
+            }
+
+            function renderSummary() {
+                const allProducts = getAllProducts();
+                const q = state.searchQuery.trim().toLowerCase();
+
+                let countG = 0, countC = 0, countSB = 0, uniquePedidos = 0;
+                const rows = [];
+
+                allProducts.forEach(p => {
+                    const g = state.selections["Garcilaso"]?.[p.id];
+                    const c = state.selections["Cava"]?.[p.id];
+                    const sb = state.selections["San Benito"]?.[p.id];
+
+                    const inG = !!(g && g.needed);
+                    const inC = !!(c && c.needed);
+                    const inSB = !!(sb && sb.needed);
+
+                    if (inG) countG++;
+                    if (inC) countC++;
+                    if (inSB) countSB++;
+
+                    const total = (inG ? 1 : 0) + (inC ? 1 : 0) + (inSB ? 1 : 0);
+                    if (total > 0) uniquePedidos++;
+
+                    if (total > 0 || state.summaryShowAll) {
+                        const details = [];
+                        if (inG) details.push(g.qty ? `Garcilaso (${g.qty})` : "Garcilaso");
+                        if (inC) details.push(c.qty ? `Cava (${c.qty})` : "Cava");
+                        if (inSB) details.push(sb.qty ? `San Benito (${sb.qty})` : "San Benito");
+
+                        rows.push({
+                            code: p.code || "S/C",
+                            name: p.name,
+                            inG, qtyG: g ? g.qty : "",
+                            inC, qtyC: c ? c.qty : "",
+                            inSB, qtySB: sb ? sb.qty : "",
+                            total,
+                            detailsText: details.length ? details.join(" · ") : "Sin pedir"
+                        });
+                    }
+                });
+
+                document.getElementById("stat-total").textContent = uniquePedidos;
+                document.getElementById("stat-Garcilaso").textContent = countG;
+                document.getElementById("stat-Cava").textContent = countC;
+                document.getElementById("stat-San Benito").textContent = countSB;
+
+                STORES.forEach(s => {
+                    const ts = state.storeUpdatedAt[s];
+                    document.getElementById(`time-${s}`).textContent = ts ? `Act: ${formatDate(ts)}` : "Sin cambios";
+                });
+
+                const filtered = rows.filter(r => {
+                    if (!q) return true;
+                    return r.name.toLowerCase().includes(q) || r.code.toLowerCase().includes(q) || r.detailsText.toLowerCase().includes(q);
+                });
+
+                const tbody = document.getElementById("summary-tbody");
+                const emptyEl = document.getElementById("empty-summary-state");
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = "";
+                    emptyEl.classList.remove("hidden");
+                    return;
+                }
+                emptyEl.classList.add("hidden");
+
+                const cellBadge = (needed, qty) => {
+                    if (!needed) return `<span class="pill-no">-</span>`;
+                    return `<span class="pill-yes">${qty ? "Sí (" + escapeHtml(qty) + ")" : "Sí"}</span>`;
+                };
+
+                tbody.innerHTML = filtered.map(r => `
+                    <tr>
+                        <td style="font-family: monospace; font-weight: 800; color: var(--blue-900); white-space: nowrap;">${escapeHtml(r.code)}</td>
+                        <td style="font-weight: 700; color: var(--slate-900);">${escapeHtml(r.name)}</td>
+                        <td class="text-center">${cellBadge(r.inG, r.qtyG)}</td>
+                        <td class="text-center">${cellBadge(r.inC, r.qtyC)}</td>
+                        <td class="text-center">${cellBadge(r.inSB, r.qtySB)}</td>
+                        <td class="text-center"><span class="pill-total">${r.total}</span></td>
+                        <td style="font-size: 12px; font-weight: 600; color: var(--slate-700);">${escapeHtml(r.detailsText)}</td>
+                    </tr>
+                `).join("");
+            }
+
+            // 9. EXPORTACIÓN A EXCEL (.XLS)
+            function exportToExcel() {
+                const allProducts = getAllProducts();
+                const rows = [];
+
+                allProducts.forEach(p => {
+                    const g = state.selections["Garcilaso"]?.[p.id];
+                    const c = state.selections["Cava"]?.[p.id];
+                    const sb = state.selections["San Benito"]?.[p.id];
+
+                    const inG = !!(g && g.needed);
+                    const inC = !!(c && c.needed);
+                    const inSB = !!(sb && sb.needed);
+
+                    if (inG || inC || inSB) {
+                        const obs = [];
+                        let total = 0;
+                        if (inG) { total++; obs.push(g.qty ? `Garcilaso (${g.qty})` : "Garcilaso"); }
+                        if (inC) { total++; obs.push(c.qty ? `Cava (${c.qty})` : "Cava"); }
+                        if (inSB) { total++; obs.push(sb.qty ? `San Benito (${sb.qty})` : "San Benito"); }
+
+                        rows.push({
+                            code: p.code || "S/C",
+                            name: p.name,
+                            gText: inG ? (g.qty ? `Sí (${g.qty})` : "Sí") : "No",
+                            cText: inC ? (c.qty ? `Sí (${c.qty})` : "Sí") : "No",
+                            sbText: inSB ? (sb.qty ? `Sí (${sb.qty})` : "Sí") : "No",
+                            total,
+                            storesText: obs.join(" | ")
+                        });
+                    }
+                });
+
+                if (rows.length === 0) {
+                    showToast("No hay productos marcados para exportar");
+                    return;
+                }
+
+                const tableRowsHtml = rows.map(r => `
+                    <tr>
+                        <td style="mso-number-format:'\\@';">${escapeHtml(r.code)}</td>
+                        <td>${escapeHtml(r.name)}</td>
+                        <td align="center">${escapeHtml(r.gText)}</td>
+                        <td align="center">${escapeHtml(r.cText)}</td>
+                        <td align="center">${escapeHtml(r.sbText)}</td>
+                        <td align="center">${r.total}</td>
+                        <td>${escapeHtml(r.storesText)}</td>
+                    </tr>
+                `).join("");
+
+                const excelHtml = `
+                    <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                          xmlns:x="urn:schemas-microsoft-com:office:excel"
+                          xmlns="http://www.w3.org/TR/REC-html40">
+                    <head><meta charset="UTF-8"></head>
+                    <body>
+                        <table border="1">
+                            <thead>
+                                <tr style="background-color:#163b6b; color:#ffffff; font-weight:bold;">
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Garcilaso</th>
+                                    <th>Cava</th>
+                                    <th>San Benito</th>
+                                    <th>Total Tiendas</th>
+                                    <th>Tiendas que lo piden</th>
+                                </tr>
+                            </thead>
+                            <tbody>${tableRowsHtml}</tbody>
+                        </table>
+                    </body>
+                    </html>
+                `;
+
+                const blob = new Blob(["\uFEFF" + excelHtml], {
+                    type: "application/vnd.ms-excel;charset=utf-8;"
+                });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "Pedido_Bemalu.xls";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast("Excel Pedido_Bemalu.xls descargado", "success");
+            }
+
+            // 10. UTILIDADES Y ARRANQUE
+            function formatDate(ts) {
+                const d = new Date(ts);
+                const dd = String(d.getDate()).padStart(2, "0");
+                const mm = String(d.getMonth() + 1).padStart(2, "0");
+                const hh = String(d.getHours()).padStart(2, "0");
+                const min = String(d.getMinutes()).padStart(2, "0");
+                return `${dd}/${mm} ${hh}:${min}`;
+            }
+
+            function escapeHtml(str) {
+                if (!str) return "";
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            function showToast(msg, type) {
+                const container = document.getElementById("toast-container");
+                const item = document.createElement("div");
+                item.className = "toast-item" + (type ? " " + type : "");
+                item.textContent = msg;
+                container.appendChild(item);
+                setTimeout(() => {
+                    if (item.parentNode) item.parentNode.removeChild(item);
+                }, 2500);
+            }
+
+            function startApp() {
+                loadLocalData();
+                loadPending();
+                restoreDeviceAuth();
+                bindEvents();
+                renderAll();
+                setTimeout(connectCloudBackground, 30);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", startApp);
+            } else {
+                startApp();
+            }
+        })();
+    </script>
+</body>
+</html>
